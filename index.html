@@ -273,6 +273,25 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;padding
   .arrow{width:40px;height:40px}
   .arrow.prev{left:10px}.arrow.next{right:10px}
 }
+
+/* full-bleed photo, text integrated at its bottom */
+.stagewrap{position:relative;display:block;background:#10244A}
+.stage{width:100%;aspect-ratio:auto;height:clamp(560px,calc(100svh - 145px),860px)}
+.slide .bd{display:none}
+.slide img{object-fit:cover;object-position:50% 10%}
+.hero{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:120px 0 44px;background:linear-gradient(to top,rgba(10,26,56,.94) 0%,rgba(10,26,56,.82) 45%,rgba(10,26,56,0) 100%)}
+.hero .hbd,.hero::after{display:none}
+.hero .wrap{align-items:end}
+.hero h1{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.hero .sub{font-size:1.2rem;margin-top:12px}
+.hero p.intro{font-size:1.05rem}
+.hero .cta{margin-top:18px}
+.hero .btn{padding:11px 22px}
+@media (max-width:900px){
+  .stage{height:auto;aspect-ratio:4/3}
+  .hero{position:static;padding:40px 0 48px;background:#10244A}
+  .hero h1{font-size:clamp(1.8rem,6vw,2.4rem)}
+}
 </style>
 </head>
 <body>
@@ -323,7 +342,6 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;padding
   <button type="button" class="ctrl arrow next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="ctrl dots" role="group" aria-label="Slides"></div>
 </section>
-</div>
 
 <section class="hero">
   <div class="hbd" aria-hidden="true"></div>
@@ -344,6 +362,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;padding
     </div>
   </div>
 </section>
+</div>
 
 
 
