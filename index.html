@@ -469,6 +469,54 @@ footer ul.fc{gap:6px;line-height:1.5}
   .chatfab{right:14px;bottom:14px;padding:15px}.chatfab .lbl{display:none}
   .chatpanel{right:12px;bottom:80px;height:min(540px,calc(100svh - 100px))}
 }
+
+/* work block: blood red into sun yellow (from the reference image) */
+:root{--blood:#AE1800;--sun:#FFC602;--ink2:#1B1208}
+#workteaser{background:var(--blood);color:#fff;padding-bottom:0}
+#workteaser .eyebrow{color:var(--sun)}
+#workteaser h2{color:#fff}
+#workteaser .lede{color:#FFE7E2}
+#workteaser .btn.primary{background:var(--sun);border-color:var(--sun);color:var(--ink2)}
+#workteaser .btn.primary:hover{background:#FFD54A;border-color:#FFD54A}
+#workteaser .wtile::before{background:linear-gradient(to top,rgba(38,6,0,.94) 0%,rgba(38,6,0,.55) 45%,rgba(38,6,0,.05) 80%)}
+#workteaser .wtile p{color:#FFE7E2}
+#workteaser .wtile .go{color:var(--sun)}
+.wave{line-height:0;margin-top:70px}
+.wave svg{display:block;width:100%;height:110px}
+.wave-a svg path{fill:var(--sun)}
+#workteaser .wave{margin-top:64px}
+#projects{background:var(--sun);color:var(--ink2);padding-top:36px}
+#projects h2,#projects h3{color:var(--ink2)}
+#projects .meta{color:var(--blood)}
+#projects p{color:#2B1D0C}
+#projects .ph{border-color:#B98F00;background:repeating-linear-gradient(135deg,#F2B900 0 12px,#FFD34A 12px 24px)}
+#projects .ph span{color:#5A3B00}
+.involved{background:var(--sun);padding:20px 0 0}
+.involved .wrap{max-width:1132px;width:calc(100% - 48px);padding:44px 48px;background:var(--navy);border-radius:24px}
+.wave-b{background:#fff;margin-top:72px}
+.wave-b svg{height:90px}
+.wave-b svg path{fill:var(--sun)}
+@media (max-width:900px){.involved .wrap{padding:32px 26px}.wave svg{height:70px}.wave-b svg{height:60px}}
+
+.more2{font:700 .95rem var(--display);color:var(--navy);text-decoration:none}
+.more2:hover{color:var(--red)}
+#projects{padding-bottom:0}
+.wave-b{margin-top:64px}
+
+/* rights with illustrations */
+.rcards li{display:block;padding:0;overflow:hidden;gap:0}
+.rcards li::before{display:none}
+.rcards .rimg{aspect-ratio:4/3;overflow:hidden;background:var(--sky);display:grid;place-items:center}
+.rcards .rimg{position:relative}
+.rcards .rimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.rcards li:hover .rimg img{transform:scale(1.04)}
+.rcards .rl{display:flex;gap:10px;align-items:flex-start;padding:16px 18px 18px;font:700 1.05rem/1.3 var(--display);color:var(--navy)}
+.rcards .rl::before{content:"";flex:none;width:12px;height:12px;margin-top:.3em;border-radius:50%;background:var(--red)}
+.rcards .ico svg{width:34%;height:auto;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rcards .c1{background:var(--leaf)}.rcards .c2{background:var(--red)}.rcards .c3{background:var(--sun)}.rcards .c4{background:var(--navy)}
+.rcards .c3 svg{stroke:#1B1208}
+/* hide the slide dots under the menu bar */
+.ctrl.dots{display:none!important}
 </style>
 </head>
 <body>
@@ -509,7 +557,12 @@ footer ul.fc{gap:6px;line-height:1.5}
           <li><a href="#projects"><span data-l="en">Projects</span><span data-l="fr">Projets</span></a></li>
         </ul></li>
       <li><a href="#" data-soon><span data-l="en">Publications</span><span data-l="fr">Publications</span></a></li>
-      <li><a href="#involved"><span data-l="en">Work With Us</span><span data-l="fr">Travailler avec nous</span></a></li>
+      <li class="has-drop"><button type="button" aria-haspopup="true" aria-expanded="false"><span data-l="en">Work With Us</span><span data-l="fr">Travailler avec nous</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="drop">
+          <li><a href="#career"><span data-l="en">Career</span><span data-l="fr">Carrières</span></a></li>
+          <li><a href="#partnership"><span data-l="en">Partnership</span><span data-l="fr">Partenariat</span></a></li>
+          <li><a href="#sponsorship"><span data-l="en">Sponsorship</span><span data-l="fr">Sponsoring</span></a></li>
+        </ul></li>
       <li class="has-drop"><button type="button" aria-haspopup="true" aria-expanded="false"><span data-l="en">Media Corner</span><span data-l="fr">Espace média</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="drop">
           <li><a href="#" data-soon><span data-l="en">Media</span><span data-l="fr">Médias</span></a></li>
@@ -620,15 +673,15 @@ footer ul.fc{gap:6px;line-height:1.5}
     <p class="eyebrow" data-l="en">Consumer rights</p><p class="eyebrow" data-l="fr">Droits des consommateurs</p>
     <h2 data-l="en">Every consumer has the right</h2>
     <h2 data-l="fr">Tout consommateur a droit</h2>
-    <ul class="rtiles">
-      <li><span data-l="en">to safety</span><span data-l="fr">à la sécurité</span></li>
-      <li><span data-l="en">to satisfy basic needs</span><span data-l="fr">à la satisfaction des besoins essentiels</span></li>
-      <li><span data-l="en">to be informed</span><span data-l="fr">à l'information</span></li>
-      <li><span data-l="en">to choose</span><span data-l="fr">au choix</span></li>
-      <li><span data-l="en">to be heard</span><span data-l="fr">à être entendu</span></li>
-      <li><span data-l="en">to complaint resolution and redress</span><span data-l="fr">au traitement des plaintes et à réparation</span></li>
-      <li><span data-l="en">to education</span><span data-l="fr">à l'éducation</span></li>
-      <li><span data-l="en">to a healthy and sustainable environment</span><span data-l="fr">à un environnement sain et durable</span></li>
+    <ul class="rtiles rcards">
+      <li><div class="rimg"><img src="images/droit-securite.jpg" width="736" height="1104" loading="lazy" alt="Safety harness and carabiner on a worker at height" data-alt-en="Safety harness and carabiner on a worker at height" data-alt-fr="Harnais de sécurité et mousqueton d'un ouvrier en hauteur" style="object-position:50% 52%"></div><div class="rl"><span data-l="en">to safety</span><span data-l="fr">à la sécurité</span></div></li>
+      <li><div class="rimg"><img src="images/droit-alimentation.jpg" width="736" height="1104" loading="lazy" alt="Shopping trolley full of basic foods" data-alt-en="Shopping trolley full of basic foods" data-alt-fr="Chariot rempli d'aliments de base" style="object-position:50% 46%"></div><div class="rl"><span data-l="en">to satisfy basic needs</span><span data-l="fr">à la satisfaction des besoins essentiels</span></div></li>
+      <li><div class="rimg"><img src="images/droit-information.jpg" width="736" height="579" loading="lazy" alt="Child reading a product label with a magnifying glass in a shop" data-alt-en="Child reading a product label with a magnifying glass in a shop" data-alt-fr="Enfant lisant l'étiquette d'un produit avec une loupe dans un magasin" style="object-fit:contain;background:#fff"></div><div class="rl"><span data-l="en">to be informed</span><span data-l="fr">à l'information</span></div></li>
+      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h10"/><path d="M17 6.5l1.5 1.5 3-3M17 11.5l1.5 1.5 3-3M17 16.5l1.5 1.5 3-3"/></svg></div><div class="rl"><span data-l="en">to choose</span><span data-l="fr">au choix</span></div></li>
+      <li><div class="rimg ico c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div class="rl"><span data-l="en">to be heard</span><span data-l="fr">à être entendu</span></div></li>
+      <li><div class="rimg ico c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><div class="rl"><span data-l="en">to complaint resolution and redress</span><span data-l="fr">au traitement des plaintes et à réparation</span></div></li>
+      <li><div class="rimg ico c4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.500 12 6c3-1.500 6.500-1.500 9-.5V19c-2.500-1-6-1-9 .5-3-1.500-6.500-1.500-9-.5z"/><path d="M12 6v13.5"/></svg></div><div class="rl"><span data-l="en">to education</span><span data-l="fr">à l'éducation</span></div></li>
+      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg></div><div class="rl"><span data-l="en">to a healthy and sustainable environment</span><span data-l="fr">à un environnement sain et durable</span></div></li>
     </ul>
   </div>
 </section>
@@ -684,6 +737,7 @@ footer ul.fc{gap:6px;line-height:1.5}
       <a class="wtile" href="#results"><img src="images/kungahara-stand-2.jpg" width="792" height="528" loading="lazy" alt="" aria-hidden="true"><div class="tb"><h3 data-l="en">Results over the years</h3><h3 data-l="fr">Nos résultats au fil des ans</h3><p data-l="en">Selected achievements, with the partners who worked with us.</p><p data-l="fr">Réalisations choisies, avec les partenaires qui ont travaillé avec nous.</p><span class="go"><span data-l="en">See results</span><span data-l="fr">Voir les résultats</span> →</span></div></a>
     </div>
   </div>
+  <div class="wave wave-a" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0,98 C70,86 95,112 210,108 C430,102 610,44 870,26 C1070,12 1260,8 1440,24 L1440,150 L0,150 Z"/></svg></div>
 </section>
 
 <section id="projects">
@@ -716,17 +770,7 @@ footer ul.fc{gap:6px;line-height:1.5}
       </article>
     </div>
   </div>
-</section>
-
-<section class="involved" id="involved">
-  <div class="wrap">
-    <div>
-      <h2 data-l="en">Work with ADECOR</h2><h2 data-l="fr">Travailler avec l'ADECOR</h2>
-      <p data-l="en">We work with ministries, regulators, development partners and volunteer committees in every district. Get in touch to report a consumer concern, propose a partnership or ask about our work.</p>
-      <p data-l="fr">Nous travaillons avec des ministères, des régulateurs, des partenaires de développement et des comités de volontaires dans chaque district. Contactez-nous pour signaler un problème de consommation, proposer un partenariat ou en savoir plus sur notre travail.</p>
-    </div>
-    <a class="btn primary" href="#contact"><span data-l="en">Contact us</span><span data-l="fr">Nous contacter</span></a>
-  </div>
+  <div class="wave wave-b" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,38 C1180,92 820,6 520,52 C330,82 150,70 0,40 Z"/></svg></div>
 </section>
 
 <section id="news">
@@ -797,6 +841,36 @@ footer ul.fc{gap:6px;line-height:1.5}
 </section>
 </div>
 <div id="artview" hidden>
+<div class="apane" id="pane-career" hidden><section class="artpage"><div class="wrap"><article class="article">
+  <a class="back" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-l="en">Back to home</span><span data-l="fr">Retour à l'accueil</span></a>
+  <p class="eyebrow" data-l="en">Work with us</p><p class="eyebrow" data-l="fr">Travailler avec nous</p>
+  <h1 data-l="en">Career</h1><h1 data-l="fr">Carrières</h1>
+  <p class="lead" data-l="en">Join the work for consumers' rights in Rwanda.</p><p class="lead" data-l="fr">Rejoignez l'action pour les droits des consommateurs au Rwanda.</p>
+  <div class="donbox">
+    <p data-l="en">Job and volunteer opportunities will be published here. In the meantime, you can send your interest and CV to ADECOR:</p><p data-l="fr">Les offres d'emploi et de bénévolat seront publiées ici. En attendant, vous pouvez envoyer votre candidature spontanée et votre CV à l'ADECOR :</p>
+    <p class="donact"><a class="btn primary" href="mailto:adecorwanda@yahoo.fr?subject=Career">adecorwanda@yahoo.fr</a> <a class="btn ghost" href="tel:+250788595587">+250 788 595 587</a></p>
+  </div>
+</article></div></section></div>
+<div class="apane" id="pane-partnership" hidden><section class="artpage"><div class="wrap"><article class="article">
+  <a class="back" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-l="en">Back to home</span><span data-l="fr">Retour à l'accueil</span></a>
+  <p class="eyebrow" data-l="en">Work with us</p><p class="eyebrow" data-l="fr">Travailler avec nous</p>
+  <h1 data-l="en">Partnership</h1><h1 data-l="fr">Partenariat</h1>
+  <p class="lead" data-l="en">We work with ministries, regulators, development partners and volunteer committees in every district.</p><p class="lead" data-l="fr">Nous travaillons avec des ministères, des régulateurs, des partenaires de développement et des comités de volontaires dans chaque district.</p>
+  <div class="donbox">
+    <p data-l="en">To propose a partnership or ask about our work, get in touch:</p><p data-l="fr">Pour proposer un partenariat ou poser une question sur notre action, contactez-nous :</p>
+    <p class="donact"><a class="btn primary" href="mailto:adecorwanda@yahoo.fr?subject=Partnership">adecorwanda@yahoo.fr</a> <a class="btn ghost" href="tel:+250788595587">+250 788 595 587</a></p><p style="margin:18px 0 0"><a class="more2" href="#partners"><span data-l="en">See our current partners</span><span data-l="fr">Voir nos partenaires actuels</span> →</a></p>
+  </div>
+</article></div></section></div>
+<div class="apane" id="pane-sponsorship" hidden><section class="artpage"><div class="wrap"><article class="article">
+  <a class="back" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-l="en">Back to home</span><span data-l="fr">Retour à l'accueil</span></a>
+  <p class="eyebrow" data-l="en">Work with us</p><p class="eyebrow" data-l="fr">Travailler avec nous</p>
+  <h1 data-l="en">Sponsorship</h1><h1 data-l="fr">Sponsoring</h1>
+  <p class="lead" data-l="en">Support ADECOR's campaigns and events.</p><p class="lead" data-l="fr">Soutenez les campagnes et les événements de l'ADECOR.</p>
+  <div class="donbox">
+    <p data-l="en">Organisations that would like to sponsor ADECOR's activities can contact us to discuss how:</p><p data-l="fr">Les organisations qui souhaitent parrainer les activités de l'ADECOR peuvent nous contacter pour en discuter :</p>
+    <p class="donact"><a class="btn primary" href="mailto:adecorwanda@yahoo.fr?subject=Sponsorship">adecorwanda@yahoo.fr</a> <a class="btn ghost" href="tel:+250788595587">+250 788 595 587</a></p>
+  </div>
+</article></div></section></div>
 <div class="apane" id="pane-donate" hidden><section class="artpage"><div class="wrap"><article class="article">
   <a class="back" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-l="en">Back to home</span><span data-l="fr">Retour à l'accueil</span></a>
   <p class="eyebrow" data-l="en">Support us</p><p class="eyebrow" data-l="fr">Soutenez-nous</p>
@@ -1188,7 +1262,7 @@ footer ul.fc{gap:6px;line-height:1.5}
   function route(first){
     var h=location.hash.replace(/^#/,"");
     if(h==="contact"||h==="newsletter"){if(!document.body.getAttribute("data-view")){document.body.setAttribute("data-view","home");}return;}
-    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork",donate:"pane-donate"};
+    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork",donate:"pane-donate",career:"pane-career",partnership:"pane-partnership",sponsorship:"pane-sponsorship"};
     if(PG[h]||h.indexOf("article-")===0){
       var target=document.getElementById(PG[h]||"pane-"+h.slice(8))||document.getElementById("pane-list");
       artView.appendChild(strip);
@@ -1196,7 +1270,7 @@ footer ul.fc{gap:6px;line-height:1.5}
       homeView.hidden=true;artView.hidden=false;
       document.body.setAttribute("data-view","articles");
       links.forEach(function(a){a.removeAttribute("aria-current");});
-      var cur=h==="our-work"?"#pillars":(h==="partners"||h==="pillars"||h==="results")?"#"+h:h==="donate"?"#donate-none":"#articles";
+      var cur=h==="our-work"?"#pillars":(h==="partners"||h==="pillars"||h==="results"||h==="career"||h==="partnership"||h==="sponsorship")?"#"+h:h==="donate"?"#donate-none":"#articles";
       var al=nav.querySelector("a[href='"+cur+"']");if(al){al.setAttribute("aria-current","true");}
       drops.forEach(function(li){li.classList.toggle("active",!!li.querySelector("a[aria-current]"));});
       var sec=(h==="pillars"||h==="results")?document.getElementById(h):null;
