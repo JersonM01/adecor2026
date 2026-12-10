@@ -428,6 +428,47 @@ nav.sub .wrap{display:flex;align-items:center}
 .follow a:hover{background:#fff;color:var(--red-dark)}
 footer ul.fc{gap:6px;line-height:1.5}
 @media (max-width:900px){.newsletter .wrap{grid-template-columns:1fr;gap:34px}}
+
+/* donate button + page */
+.tools{flex-wrap:wrap;gap:14px}
+.dbtn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#16262A;text-decoration:none;font:700 .95rem var(--display);padding:10px 18px;border-radius:6px}
+.dbtn svg{width:16px;height:16px;fill:var(--red);stroke:var(--red);stroke-width:2;stroke-linejoin:round}
+.dbtn:hover{background:#FFD54A}
+.donbox{background:var(--sky);border:1px solid var(--rule);border-radius:16px;padding:26px 28px;margin-top:26px}
+.donbox p{margin:0 0 14px}
+.donact{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+@media (max-width:640px){.tools{gap:10px}.dbtn,.cbtn{padding:9px 12px;font-size:.9rem}}
+/* chat assistant */
+.chatfab{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 16px;font:700 1rem var(--display);cursor:pointer;box-shadow:0 8px 24px rgba(3,40,46,.38)}
+.chatfab:hover{background:#06353C}
+.chatfab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linejoin:round}
+.chatfab .dot{position:absolute;top:-1px;right:-1px;width:15px;height:15px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+.chatfab:focus-visible,.chatpanel :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.chatpanel{position:fixed;right:20px;bottom:88px;z-index:80;width:370px;max-width:calc(100vw - 24px);height:min(560px,calc(100svh - 112px));background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(3,40,46,.4);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--rule);padding:0}
+.chatpanel[hidden]{display:none}
+.chathead{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chathead .av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#16262A;display:grid;place-items:center;font:800 1rem var(--display)}
+.chathead strong{display:block;font:700 1rem var(--display)}
+.chathead small{display:block;font:500 .8rem var(--display);color:#CDE8EA}
+.chathead .x{margin-left:auto;background:none;border:0;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;padding:0 4px}
+.chatlog{flex:1;overflow:auto;padding:16px;background:#F1F8F8;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font:400 .95rem/1.5 var(--text);overflow-wrap:anywhere}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg.bot{background:#fff;border:1px solid var(--rule);align-self:flex-start;border-bottom-left-radius:4px;color:var(--ink)}
+.msg.me{background:var(--leaf);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.bot a{color:var(--leaf);font-weight:700}
+.msg.typing{color:#6a8a8d;letter-spacing:.2em}
+.chatchips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--rule);background:#fff}
+.chatchips .chip{background:var(--sky);color:var(--navy);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font:600 .85rem var(--display);cursor:pointer}
+.chatchips .chip:hover{background:var(--navy);color:#fff}
+.chatform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--rule);background:#fff}
+.chatform input{flex:1;width:auto;min-width:0;border:2px solid var(--rule);border-radius:999px;padding:10px 16px;font:500 .95rem var(--display)}
+.chatform button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 20px;font:700 .95rem var(--display);cursor:pointer}
+.chatform button:hover{background:var(--red-dark)}
+@media (max-width:640px){
+  .chatfab{right:14px;bottom:14px;padding:15px}.chatfab .lbl{display:none}
+  .chatpanel{right:12px;bottom:80px;height:min(540px,calc(100svh - 100px))}
+}
 </style>
 </head>
 <body>
@@ -444,6 +485,7 @@ footer ul.fc{gap:6px;line-height:1.5}
       </span>
     </a>
     <div class="tools">
+      <a class="dbtn" href="#donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.6-8-10.3A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8 3.2c0 5.7-8 10.3-8 10.3z"/></svg><span data-l="en">Donate</span><span data-l="fr">Faire un don</span></a>
       <a class="cbtn" href="#contact"><span data-l="en">Contact us</span><span data-l="fr">Nous contacter</span></a>
       <button type="button" class="langbtn" id="langbtn"><span data-l="en" lang="fr">Français</span><span data-l="fr" lang="en">English</span></button>
       <button type="button" class="share" id="share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.800 0 1.500-.3 2-.8l7.100 4.200c-.1.200-.1.400-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900-1.200-2.900-2.800-2.900z"/></svg></button>
@@ -755,6 +797,18 @@ footer ul.fc{gap:6px;line-height:1.5}
 </section>
 </div>
 <div id="artview" hidden>
+<div class="apane" id="pane-donate" hidden><section class="artpage"><div class="wrap"><article class="article">
+  <a class="back" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-l="en">Back to home</span><span data-l="fr">Retour à l'accueil</span></a>
+  <p class="eyebrow" data-l="en">Support us</p><p class="eyebrow" data-l="fr">Soutenez-nous</p>
+  <h1 data-l="en">Make a donation</h1><h1 data-l="fr">Faire un don</h1>
+  <p class="lead" data-l="en">Your support helps ADECOR protect consumer rights and promote fair markets in Rwanda.</p>
+  <p class="lead" data-l="fr">Votre soutien aide l'ADECOR à protéger les droits des consommateurs et à promouvoir des marchés équitables au Rwanda.</p>
+  <div class="donbox">
+    <p data-l="en">Online donations are not open yet. To support ADECOR today, please contact us:</p>
+    <p data-l="fr">Les dons en ligne ne sont pas encore ouverts. Pour soutenir l'ADECOR dès aujourd'hui, contactez-nous :</p>
+    <p class="donact"><a class="btn primary" href="tel:+250788595587">+250 788 595 587</a> <a class="btn ghost" href="mailto:adecorwanda@yahoo.fr?subject=Donation">adecorwanda@yahoo.fr</a></p>
+  </div>
+</article></div></section></div>
 <div class="apane" id="pane-list"><section class="artpage"><div class="wrap">
   <p class="eyebrow" data-l="en">Media Corner</p><p class="eyebrow" data-l="fr">Espace média</p>
   <h2 data-l="en">Articles</h2><h2 data-l="fr">Articles</h2>
@@ -989,6 +1043,18 @@ footer ul.fc{gap:6px;line-height:1.5}
   <div class="wrap copy">© 2026 ADECOR Rwanda. <span data-l="en">All rights reserved.</span><span data-l="fr">Tous droits réservés.</span></div>
 </footer>
 
+<button type="button" class="chatfab" id="chatfab" aria-expanded="false" aria-controls="chatpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lbl"><span data-l="en">Chat with us</span><span data-l="fr">Discuter avec nous</span></span><i class="dot" aria-hidden="true"></i></button>
+<section class="chatpanel" id="chatpanel" role="dialog" aria-label="ADECOR assistant" hidden>
+  <div class="chathead"><span class="av" aria-hidden="true">A</span><div><strong><span data-l="en">ADECOR assistant</span><span data-l="fr">Assistant ADECOR</span></strong><small><span data-l="en">Automated answers about ADECOR</span><span data-l="fr">Réponses automatiques sur l'ADECOR</span></small></div><button type="button" class="x" id="chatclose" aria-label="Close chat">×</button></div>
+  <div class="chatlog" id="chatlog" aria-live="polite"></div>
+  <div class="chatchips" id="chatchips"></div>
+  <form class="chatform" id="chatform" autocomplete="off">
+    <label class="sr" for="chatinput"><span data-l="en">Your question</span><span data-l="fr">Votre question</span></label>
+    <input type="text" id="chatinput" maxlength="200" data-ph-en="Type your question…" data-ph-fr="Écrivez votre question…" placeholder="Type your question…">
+    <button type="submit"><span data-l="en">Send</span><span data-l="fr">Envoyer</span></button>
+  </form>
+</section>
+
 <script>
 (function(){
   var html=document.documentElement;
@@ -1122,7 +1188,7 @@ footer ul.fc{gap:6px;line-height:1.5}
   function route(first){
     var h=location.hash.replace(/^#/,"");
     if(h==="contact"||h==="newsletter"){if(!document.body.getAttribute("data-view")){document.body.setAttribute("data-view","home");}return;}
-    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork"};
+    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork",donate:"pane-donate"};
     if(PG[h]||h.indexOf("article-")===0){
       var target=document.getElementById(PG[h]||"pane-"+h.slice(8))||document.getElementById("pane-list");
       artView.appendChild(strip);
@@ -1130,7 +1196,7 @@ footer ul.fc{gap:6px;line-height:1.5}
       homeView.hidden=true;artView.hidden=false;
       document.body.setAttribute("data-view","articles");
       links.forEach(function(a){a.removeAttribute("aria-current");});
-      var cur=h==="our-work"?"#pillars":(h==="partners"||h==="pillars"||h==="results")?"#"+h:"#articles";
+      var cur=h==="our-work"?"#pillars":(h==="partners"||h==="pillars"||h==="results")?"#"+h:h==="donate"?"#donate-none":"#articles";
       var al=nav.querySelector("a[href='"+cur+"']");if(al){al.setAttribute("aria-current","true");}
       drops.forEach(function(li){li.classList.toggle("active",!!li.querySelector("a[aria-current]"));});
       var sec=(h==="pillars"||h==="results")?document.getElementById(h):null;
@@ -1146,6 +1212,103 @@ footer ul.fc{gap:6px;line-height:1.5}
   }
   window.addEventListener("hashchange",function(){route(false);});
   route(true);
+})();
+</script>
+
+<script>
+(function(){
+  var fab=document.getElementById("chatfab"),panel=document.getElementById("chatpanel"),log=document.getElementById("chatlog"),
+      form=document.getElementById("chatform"),input=document.getElementById("chatinput"),chips=document.getElementById("chatchips"),
+      closeBtn=document.getElementById("chatclose");
+  function S(en,fr){return '<span data-l="en">'+en+'</span><span data-l="fr">'+fr+'</span>';}
+  var TEL='<a href="tel:+250788595587">+250 788 595 587</a>',MAIL='<a href="mailto:adecorwanda@yahoo.fr">adecorwanda@yahoo.fr</a>';
+  var KB=[
+   {k:"contact",w:["contact","phone","telephone","numero","email","e-mail","mail","address","adresse","located","where are","ou etes","ou se trouve","location","reach you","joindre","office","bureau","siege","headquarter","hq"],
+    chip:S("Contact","Contact"),
+    a:S("You can reach ADECOR through Damien Ndizeye, Executive Secretary. Phone: "+TEL+". Email: "+MAIL+". Headquarters: Niboye Sector, Kicukiro District, Kigali (P.O. Box 2618).",
+        "Vous pouvez joindre l'ADECOR via Damien Ndizeye, secrétaire exécutif. Téléphone : "+TEL+". E-mail : "+MAIL+". Siège : secteur Niboye, district de Kicukiro, Kigali (B.P. 2618).")},
+   {k:"donate",w:["donat","donner","faire un don"," don ","dons","give money","support you","soutenir","soutien","contribut","fund you"],
+    chip:S("Donate","Faire un don"),
+    a:S('Thank you for wanting to support ADECOR! See our <a href="#donate">donation page</a>.','Merci de vouloir soutenir l\'ADECOR ! Consultez notre <a href="#donate">page de don</a>.')},
+   {k:"news",w:["newsletter","subscribe","abonn","bulletin","inscri"],
+    a:S("Use the red Newsletter form at the bottom of any page to subscribe.","Utilisez le formulaire Newsletter rouge, en bas de chaque page, pour vous abonner.")},
+   {k:"report",w:["report","complain","plainte","signaler","problem","probleme","fraud","arnaque","scam","expired","expire","fake","contrefa","refund","rembours","defective","defectueux","cheat","trompe"],
+    a:S("To report a consumer concern, get in touch with ADECOR: phone "+TEL+" or email "+MAIL+".","Pour signaler un problème de consommation, contactez l'ADECOR : téléphone "+TEL+" ou e-mail "+MAIL+".")},
+   {k:"projects",w:["project","projet","kungahara","good food","gf4c","nutrition","cooking","cuisin"],
+    chip:S("Our projects","Nos projets"),
+    a:S('Current projects: <b>KUNGAHARA</b> (2024–2026, Rubavu, Nyabihu and Musanze districts, with the EU and Rikolto) and <b>Good Food for Cities</b> (2022–2026, with the EU and Rikolto). <a href="#projects">See the projects</a>.',
+        'Projets en cours : <b>KUNGAHARA</b> (2024–2026, districts de Rubavu, Nyabihu et Musanze, avec l\'UE et Rikolto) et <b>Good Food for Cities</b> (2022–2026, avec l\'UE et Rikolto). <a href="#projects">Voir les projets</a>.')},
+   {k:"rights",w:["right","droit","safety","securite","informed","informe","choose","choix","heard","redress","reparation"],
+    chip:S("Consumer rights","Droits des consommateurs"),
+    a:S('Every consumer has the right to safety, to satisfy basic needs, to be informed, to choose, to be heard, to complaint resolution and redress, to education, and to a healthy and sustainable environment. <a href="#rights">Read more</a>.',
+        'Tout consommateur a droit à la sécurité, à la satisfaction des besoins essentiels, à l\'information, au choix, à être entendu, au traitement des plaintes et à réparation, à l\'éducation et à un environnement sain et durable. <a href="#rights">En savoir plus</a>.')},
+   {k:"results",w:["impact","result","resultat","reached","atteint","achiev","accompl","how many","combien","statist","chiffre"],
+    a:S('In 2025–2026: 500,000+ citizens reached through campaigns and radio shows, 2,500+ farmers supported through training and field pilots, and 180+ stakeholders trained. <a href="#results">See our results</a>.',
+        'En 2025–2026 : plus de 500 000 citoyens touchés par des campagnes et des émissions de radio, plus de 2 500 agriculteurs accompagnés par des formations et des essais de terrain, et plus de 180 acteurs formés. <a href="#results">Voir nos résultats</a>.')},
+   {k:"partners",w:["partner","partenaire","funder","bailleur","financ","european","union europeenne","giz","minicom","minagri","rura"," rica ","rsb","rikolto"," eu "],
+    chip:S("Partners","Partenaires"),
+    a:S('We work with ministries, regulators and development partners, including MINICOM, MINAGRI, RURA, RICA, RSB, the EU, Rikolto and GIZ. <a href="#partners">See all partners</a>.',
+        'Nous travaillons avec des ministères, des régulateurs et des partenaires de développement, dont le MINICOM, le MINAGRI, la RURA, le RICA, le RSB, l\'UE, Rikolto et la GIZ. <a href="#partners">Voir tous les partenaires</a>.')},
+   {k:"gov",w:["governance","gouvernance","board","conseil","structure","leader","director","directeur","secretary","secretaire","president","staff"],
+    a:S('Our governance structure is on the home page: <a href="#governance">Governance</a>. The Executive Secretary is Damien Ndizeye.','Notre structure de gouvernance est sur l\'accueil : <a href="#governance">Gouvernance</a>. Le secrétaire exécutif est Damien Ndizeye.')},
+   {k:"work",w:["pillar","pilier","what do you do","que faites","faites vous","activit","advocacy","plaidoyer","zamdra","climate","climat","digital","numerique","true cost","true price","vrai prix","our work","notre action","service"],
+    chip:S("What you do","Ce que vous faites"),
+    a:S('Our work has six pillars: consumer rights advocacy, digital financial trust, sustainable food systems, climate resilience action, true cost accounting and ZAMDRA. <a href="#our-work">Discover our work</a>.',
+        'Notre action repose sur six piliers : plaidoyer pour les droits des consommateurs, confiance dans la finance numérique, systèmes alimentaires durables, résilience climatique, comptabilité du coût réel et ZAMDRA. <a href="#our-work">Découvrir notre action</a>.')},
+   {k:"about",w:["adecor","who are","qui etes","qui est","about","a propos","mission","vision","founded","cree","fonde","history","histoire","what is","c'est quoi","qu'est","organisation","organization"],
+    chip:S("What is ADECOR?","Qu'est-ce que l'ADECOR ?"),
+    a:S('ADECOR is the Rwanda Consumers\' Rights Protection Organization, a national civil society organisation created in 2009 (Ministerial Order No. 17/11). We work for fair markets and for safe, affordable, quality goods and services in Rwanda. <a href="#about">Who we are</a>.',
+        'L\'ADECOR est l\'Organisation rwandaise de protection des droits des consommateurs, une organisation nationale de la société civile créée en 2009 (Arrêté ministériel n° 17/11). Nous œuvrons pour des marchés équitables et pour des biens et services sûrs, abordables et de qualité au Rwanda. <a href="#about">Qui sommes-nous</a>.')},
+   {k:"lang",w:["language","langue","francais","french","english","anglais","kinyarwanda"],
+    a:S("The site is available in English and French: use the language link at the top right of the page.","Le site est disponible en français et en anglais : utilisez le lien de langue en haut à droite de la page.")},
+   {k:"hello",w:["hello","bonjour","salut","bonsoir","hey","thank","merci"],
+    a:S("Hello! How can I help you? You can ask about our work, consumer rights, projects or how to reach us.","Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur notre action, les droits des consommateurs, nos projets ou la façon de nous joindre.")}
+  ];
+  var FALLBACK=S("I don't have an answer to that yet. You can ask me about ADECOR, consumer rights, our projects or partners, or contact the team directly: "+TEL+" or "+MAIL+".",
+                 "Je n'ai pas encore de réponse à cela. Vous pouvez me poser des questions sur l'ADECOR, les droits des consommateurs, nos projets ou nos partenaires, ou contacter directement l'équipe : "+TEL+" ou "+MAIL+".");
+  var GREET=S("Hello! I'm the ADECOR assistant. Ask me about our work, consumer rights, projects, partners or how to reach us.",
+              "Bonjour ! Je suis l'assistant de l'ADECOR. Posez-moi vos questions sur notre action, les droits des consommateurs, nos projets, nos partenaires ou la façon de nous joindre.");
+  function norm(s){return " "+s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9' -]/g," ").replace(/\s+/g," ")+" ";}
+  function answer(q){
+    var n=norm(q);
+    for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].w.length;j++){if(n.indexOf(KB[i].w[j])>-1){return KB[i].a;}}}
+    return FALLBACK;
+  }
+  function add(cls,html,isText){
+    var d=document.createElement("div");d.className="msg "+cls;
+    if(isText){d.textContent=html;}else{d.innerHTML=html;}
+    log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+  }
+  function ask(label,labelIsHtml,q){
+    add("me",label,!labelIsHtml);
+    var tp=add("bot typing","•••",true);
+    setTimeout(function(){tp.remove();add("bot",answer(q));},550);
+  }
+  KB.forEach(function(e){
+    if(!e.chip){return;}
+    var b=document.createElement("button");b.type="button";b.className="chip";b.innerHTML=e.chip;
+    b.addEventListener("click",function(){add("me",e.chip,false);var tp=add("bot typing","•••",true);setTimeout(function(){tp.remove();add("bot",e.a);},550);});
+    chips.appendChild(b);
+  });
+  var opened=false;
+  function open(){
+    panel.hidden=false;fab.setAttribute("aria-expanded","true");
+    if(!opened){opened=true;add("bot",GREET);}
+    setTimeout(function(){input.focus();},50);
+  }
+  function close(){panel.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus();}
+  fab.addEventListener("click",function(){if(panel.hidden){open();}else{close();}});
+  closeBtn.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){close();}});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=input.value.trim();if(!q){return;}
+    input.value="";ask(q,false,q);
+  });
+  log.addEventListener("click",function(e){
+    var a=e.target.closest("a");
+    if(a&&a.getAttribute("href").charAt(0)==="#"&&window.innerWidth<=640){panel.hidden=true;fab.setAttribute("aria-expanded","false");}
+  });
 })();
 </script>
 </body>
