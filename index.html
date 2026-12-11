@@ -171,9 +171,6 @@ header.site{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px s
 .newscard p{margin:0;color:var(--muted)}
 
 /* tagline band */
-.tagband{background:var(--leaf);color:#fff;padding:64px 0;text-align:center}
-.tagband strong{display:block;font:800 clamp(2rem,5vw,3.2rem) var(--display);font-stretch:125%;letter-spacing:.02em}
-.tagband p{margin:12px auto 0;font-size:1.2rem;max-width:46ch}
 
 #governance{background:var(--sky)}
 
@@ -543,6 +540,28 @@ footer ul.fc{gap:6px;line-height:1.5}
   .ainner{padding:32px 22px 34px}
   .apanel .card{background:rgba(255,255,255,.1)}
 }
+
+/* home pillars grid */
+.pillgrid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ptile{display:flex;flex-direction:column;height:100%;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 12px 28px rgba(40,6,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+.ptile:hover,.ptile:focus-visible{transform:translateY(-5px);box-shadow:0 18px 36px rgba(40,6,0,.36)}
+.ptile .pimg{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;overflow:hidden}
+.ptile .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.ptile:hover .pimg img{transform:scale(1.04)}
+.ptile .pimg svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ptile .pimg.c1{background:var(--navy)}.ptile .pimg.c2{background:var(--leaf)}
+.ptile .pimg.c4{background:var(--sun);color:var(--ink2)}.ptile .pimg.c5{background:#06353C}.ptile .pimg.c6{background:var(--leaf)}
+.ptile .pn{position:absolute;top:12px;left:14px;font:800 .82rem var(--display);letter-spacing:.08em;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.34);color:#fff}
+.ptile .pimg.c4 .pn{background:rgba(27,18,8,.8)}
+.ptile .pb{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px 22px 22px}
+.ptile h3{font-size:1.12rem;line-height:1.25}
+.ptile p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55}
+.ptile .go{margin-top:auto;padding-top:10px;font:700 .92rem var(--display);color:var(--red-dark)}
+.pillcta{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:14px}
+.btn.ghostw{background:transparent;border:2px solid #fff;color:#fff}
+.btn.ghostw:hover{background:#fff;color:var(--blood)}
+@media (max-width:900px){.pillgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.pillgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -688,24 +707,6 @@ footer ul.fc{gap:6px;line-height:1.5}
   </div>
 </section>
 
-<section id="rights">
-  <div class="wrap">
-    <p class="eyebrow" data-l="en">Consumer rights</p><p class="eyebrow" data-l="fr">Droits des consommateurs</p>
-    <h2 data-l="en">Every consumer has the right</h2>
-    <h2 data-l="fr">Tout consommateur a droit</h2>
-    <ul class="rtiles rcards">
-      <li><div class="rimg"><img src="images/droit-securite.jpg" width="736" height="1104" loading="lazy" alt="Safety harness and carabiner on a worker at height" data-alt-en="Safety harness and carabiner on a worker at height" data-alt-fr="Harnais de sécurité et mousqueton d'un ouvrier en hauteur" style="object-position:50% 52%"></div><div class="rl"><span data-l="en">to safety</span><span data-l="fr">à la sécurité</span></div></li>
-      <li><div class="rimg"><img src="images/droit-alimentation.jpg" width="736" height="1104" loading="lazy" alt="Shopping trolley full of basic foods" data-alt-en="Shopping trolley full of basic foods" data-alt-fr="Chariot rempli d'aliments de base" style="object-position:50% 46%"></div><div class="rl"><span data-l="en">to satisfy basic needs</span><span data-l="fr">à la satisfaction des besoins essentiels</span></div></li>
-      <li><div class="rimg"><img src="images/droit-information.jpg" width="736" height="579" loading="lazy" alt="Child reading a product label with a magnifying glass in a shop" data-alt-en="Child reading a product label with a magnifying glass in a shop" data-alt-fr="Enfant lisant l'étiquette d'un produit avec une loupe dans un magasin" style="object-fit:contain;background:#fff"></div><div class="rl"><span data-l="en">to be informed</span><span data-l="fr">à l'information</span></div></li>
-      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h10"/><path d="M17 6.5l1.5 1.5 3-3M17 11.5l1.5 1.5 3-3M17 16.5l1.5 1.5 3-3"/></svg></div><div class="rl"><span data-l="en">to choose</span><span data-l="fr">au choix</span></div></li>
-      <li><div class="rimg ico c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div class="rl"><span data-l="en">to be heard</span><span data-l="fr">à être entendu</span></div></li>
-      <li><div class="rimg ico c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><div class="rl"><span data-l="en">to complaint resolution and redress</span><span data-l="fr">au traitement des plaintes et à réparation</span></div></li>
-      <li><div class="rimg ico c4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.500 12 6c3-1.500 6.500-1.500 9-.5V19c-2.500-1-6-1-9 .5-3-1.500-6.500-1.500-9-.5z"/><path d="M12 6v13.5"/></svg></div><div class="rl"><span data-l="en">to education</span><span data-l="fr">à l'éducation</span></div></li>
-      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg></div><div class="rl"><span data-l="en">to a healthy and sustainable environment</span><span data-l="fr">à un environnement sain et durable</span></div></li>
-    </ul>
-  </div>
-</section>
-
 <section id="impact">
   <div class="wrap">
     <h3 class="impact-h" data-l="en">Impact in 2025–2026</h3><h3 class="impact-h" data-l="fr">Impact en 2025–2026</h3>
@@ -743,19 +744,40 @@ footer ul.fc{gap:6px;line-height:1.5}
   </div>
 </section>
 
+<section id="rights">
+  <div class="wrap">
+    <p class="eyebrow" data-l="en">Consumer rights</p><p class="eyebrow" data-l="fr">Droits des consommateurs</p>
+    <h2 data-l="en">Every consumer has the right</h2>
+    <h2 data-l="fr">Tout consommateur a droit</h2>
+    <ul class="rtiles rcards">
+      <li><div class="rimg"><img src="images/droit-securite.jpg" width="736" height="1104" loading="lazy" alt="Safety harness and carabiner on a worker at height" data-alt-en="Safety harness and carabiner on a worker at height" data-alt-fr="Harnais de sécurité et mousqueton d'un ouvrier en hauteur" style="object-position:50% 52%"></div><div class="rl"><span data-l="en">to safety</span><span data-l="fr">à la sécurité</span></div></li>
+      <li><div class="rimg"><img src="images/droit-alimentation.jpg" width="736" height="1104" loading="lazy" alt="Shopping trolley full of basic foods" data-alt-en="Shopping trolley full of basic foods" data-alt-fr="Chariot rempli d'aliments de base" style="object-position:50% 46%"></div><div class="rl"><span data-l="en">to satisfy basic needs</span><span data-l="fr">à la satisfaction des besoins essentiels</span></div></li>
+      <li><div class="rimg"><img src="images/droit-information.jpg" width="736" height="579" loading="lazy" alt="Child reading a product label with a magnifying glass in a shop" data-alt-en="Child reading a product label with a magnifying glass in a shop" data-alt-fr="Enfant lisant l'étiquette d'un produit avec une loupe dans un magasin" style="object-fit:contain;background:#fff"></div><div class="rl"><span data-l="en">to be informed</span><span data-l="fr">à l'information</span></div></li>
+      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h10"/><path d="M17 6.5l1.5 1.5 3-3M17 11.5l1.5 1.5 3-3M17 16.5l1.5 1.5 3-3"/></svg></div><div class="rl"><span data-l="en">to choose</span><span data-l="fr">au choix</span></div></li>
+      <li><div class="rimg ico c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div class="rl"><span data-l="en">to be heard</span><span data-l="fr">à être entendu</span></div></li>
+      <li><div class="rimg ico c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><div class="rl"><span data-l="en">to complaint resolution and redress</span><span data-l="fr">au traitement des plaintes et à réparation</span></div></li>
+      <li><div class="rimg ico c4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.500 12 6c3-1.500 6.500-1.500 9-.5V19c-2.500-1-6-1-9 .5-3-1.500-6.500-1.500-9-.5z"/><path d="M12 6v13.5"/></svg></div><div class="rl"><span data-l="en">to education</span><span data-l="fr">à l'éducation</span></div></li>
+      <li><div class="rimg ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg></div><div class="rl"><span data-l="en">to a healthy and sustainable environment</span><span data-l="fr">à un environnement sain et durable</span></div></li>
+    </ul>
+  </div>
+</section>
+
 <section id="workteaser">
-  <div class="wrap wt">
-    <div>
-      <p class="eyebrow" data-l="en">Our work</p><p class="eyebrow" data-l="fr">Notre action</p>
-      <h2 data-l="en">What we do and what we have achieved</h2><h2 data-l="fr">Ce que nous faisons et ce que nous avons accompli</h2>
-      <p class="lede" data-l="en">Explore the six pillars of our work and the results achieved over the years with our partners.</p>
-      <p class="lede" data-l="fr">Découvrez les six piliers de notre action et les résultats obtenus au fil des ans avec nos partenaires.</p>
-      <p style="margin-top:26px"><a class="btn primary" href="#our-work"><span data-l="en">Discover our work</span><span data-l="fr">Découvrir notre action</span></a></p>
-    </div>
-    <div class="tiles">
-      <a class="wtile" href="#pillars"><img src="images/gf4c-communaute-affiche.jpg" width="1077" height="720" loading="lazy" alt="" aria-hidden="true"><div class="tb"><h3 data-l="en">Six pillars of our work</h3><h3 data-l="fr">Les six piliers de notre action</h3><p data-l="en">From consumer rights advocacy to food systems and climate resilience.</p><p data-l="fr">Du plaidoyer pour les droits des consommateurs aux systèmes alimentaires et à la résilience climatique.</p><span class="go"><span data-l="en">Explore</span><span data-l="fr">Explorer</span> →</span></div></a>
-      <a class="wtile" href="#results"><img src="images/kungahara-stand-2.jpg" width="792" height="528" loading="lazy" alt="" aria-hidden="true"><div class="tb"><h3 data-l="en">Results over the years</h3><h3 data-l="fr">Nos résultats au fil des ans</h3><p data-l="en">Selected achievements, with the partners who worked with us.</p><p data-l="fr">Réalisations choisies, avec les partenaires qui ont travaillé avec nous.</p><span class="go"><span data-l="en">See results</span><span data-l="fr">Voir les résultats</span> →</span></div></a>
-    </div>
+  <div class="wrap">
+    <p class="eyebrow" data-l="en">Our work</p><p class="eyebrow" data-l="fr">Notre action</p>
+    <h2 data-l="en">Our six pillars for fair markets</h2><h2 data-l="fr">Nos six piliers pour des marchés équitables</h2>
+    <p class="lede" data-l="en">Six areas of work that protect consumers, strengthen food systems and build trust in the market.</p>
+    <p class="lede" data-l="fr">Six domaines d'action qui protègent les consommateurs, renforcent les systèmes alimentaires et bâtissent la confiance dans le marché.</p>
+    <ul class="pillgrid">
+      <li><a class="ptile" href="#pillar-1"><div class="pimg c1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 21h12"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.500 3.500 0 0 0 6 0zM19 7l-3 7a3.500 3.500 0 0 0 6 0z"/></svg><span class="pn">01</span></div><div class="pb"><h3 data-l="en">Consumer rights advocacy</h3><h3 data-l="fr">Plaidoyer pour les droits des consommateurs</h3><p data-l="en">Shaping the laws and standards that protect consumers.</p><p data-l="fr">Contribuer aux lois et normes qui protègent les consommateurs.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+      <li><a class="ptile" href="#pillar-2"><div class="pimg c2" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18.500h3"/><rect x="9" y="9.500" width="6" height="5" rx="1"/><path d="M10.200 9.500V8a1.800 1.800 0 0 1 3.600 0v1.500"/></svg><span class="pn">02</span></div><div class="pb"><h3 data-l="en">Digital financial trust</h3><h3 data-l="fr">Confiance dans la finance numérique</h3><p data-l="en">Fair, transparent and responsible financial and digital services.</p><p data-l="fr">Des services financiers et numériques équitables, transparents et responsables.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+      <li><a class="ptile" href="#pillar-3"><div class="pimg"><img src="images/gf4c-communaute-affiche.jpg" width="1077" height="720" loading="lazy" alt="" aria-hidden="true"><span class="pn">03</span></div><div class="pb"><h3 data-l="en">Sustainable food systems</h3><h3 data-l="fr">Systèmes alimentaires durables</h3><p data-l="en">Safe, nutritious and affordable food for everyone.</p><p data-l="fr">Une alimentation sûre, nutritive et abordable pour tous.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+      <li><a class="ptile" href="#pillar-4"><div class="pimg c4" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 15a5 5 0 0 0 5 5c6 0 11-5 11-16z"/><path d="M4 21c3-6 6-9 11-12"/></svg><span class="pn">04</span></div><div class="pb"><h3 data-l="en">Climate resilience action</h3><h3 data-l="fr">Action pour la résilience climatique</h3><p data-l="en">Green consumer behaviour and community-led action.</p><p data-l="fr">Des comportements de consommation écologiques et l'action communautaire.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+      <li><a class="ptile" href="#pillar-5"><div class="pimg c5" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.800 9a3 3 0 0 0-2.800-1.500c-1.700 0-3 .9-3 2.300 0 3 6 1.700 6 4.700 0 1.400-1.300 2.500-3 2.500A3.200 3.200 0 0 1 9 15.500M12 6v1.500M12 16.500V18"/></svg><span class="pn">05</span></div><div class="pb"><h3 data-l="en">True cost accounting</h3><h3 data-l="fr">Comptabilité du coût réel</h3><p data-l="en">Making the hidden costs of food production visible.</p><p data-l="fr">Rendre visibles les coûts cachés de la production alimentaire.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+      <li><a class="ptile" href="#pillar-6"><div class="pimg c6" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 2.500-6.500 7-6.500 0 4-2.500 6.500-7 6.500z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M5 21h14"/></svg><span class="pn">06</span></div><div class="pb"><h3>ZAMDRA</h3><p data-l="en">Agri-tech growth connecting farmers to markets.</p><p data-l="fr">Croissance agro-technologique qui relie les agriculteurs aux marchés.</p><span class="go"><span data-l="en">Learn more →</span><span data-l="fr">En savoir plus →</span></span></div></a></li>
+    </ul>
+    <p class="pillcta"><a class="btn primary" href="#our-work"><span data-l="en">Discover our work</span><span data-l="fr">Découvrir notre action</span></a>
+    <a class="btn ghostw" href="#results"><span data-l="en">See our results</span><span data-l="fr">Voir nos résultats</span></a></p>
   </div>
   <div class="wave wave-a" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0,98 C70,86 95,112 210,108 C430,102 610,44 870,26 C1070,12 1260,8 1440,24 L1440,150 L0,150 Z"/></svg></div>
 </section>
@@ -803,52 +825,6 @@ footer ul.fc{gap:6px;line-height:1.5}
       <a class="acard" href="#article-kungahara"><img src="images/kungahara-stand-1.jpg" width="792" height="528" loading="lazy" alt="Visitors at the KUNGAHARA project exhibition stand" data-alt-en="Visitors at the KUNGAHARA project exhibition stand" data-alt-fr="Visiteurs au stand d'exposition du projet KUNGAHARA" style="object-position:50% 40%"><div class="body"><h3 data-l="en">KUNGAHARA project: exhibition and workshop</h3><h3 data-l="fr">Projet KUNGAHARA : exposition et atelier</h3><p data-l="en">Photos of the project exhibition stand and of a workshop group.</p><p data-l="fr">Photos du stand d'exposition du projet et d'un groupe d'atelier.</p><span class="more"><span data-l="en">Read more</span><span data-l="fr">Lire la suite</span> →</span></div></a>
     </div>
     <div class="seeall"><a class="btn primary" href="#articles"><span data-l="en">See all articles</span><span data-l="fr">Voir tous les articles</span></a></div>
-  </div>
-</section>
-
-<section id="governance">
-  <div class="wrap gov">
-    <div>
-      <h2 data-l="en">How we are governed</h2>
-      <h2 data-l="fr">Notre gouvernance</h2>
-      <p class="lede" data-l="en">Decisions flow from the General Assembly down to volunteer committees in every district, and consumer concerns flow back up.</p>
-      <p class="lede" data-l="fr">Les décisions partent de l'Assemblée générale jusqu'aux comités de volontaires dans chaque district, et les préoccupations des consommateurs remontent en sens inverse.</p>
-    </div>
-    <ol class="levels">
-      <li style="--i:0">
-        <h3 data-l="en">General Assembly</h3><h3 data-l="fr">Assemblée générale</h3>
-        <p data-l="en">The supreme governing organ. It sets the overall strategic direction and oversees the organisation.</p>
-        <p data-l="fr">L'organe suprême de gouvernance. Elle donne l'orientation stratégique générale et supervise l'organisation.</p>
-      </li>
-      <li style="--i:1">
-        <h3 data-l="en">Board of Directors</h3><h3 data-l="fr">Conseil d'administration</h3>
-        <p data-l="en">Responsible for overall governance and management oversight, including programmes, administration, finance and logistics.</p>
-        <p data-l="fr">Responsable de la gouvernance générale et du contrôle de la gestion : programmes, administration, finances et logistique.</p>
-      </li>
-      <li style="--i:2">
-        <h3 data-l="en">Thematic Commissions</h3><h3 data-l="fr">Commissions thématiques</h3>
-        <p data-l="en">Members chosen for their expertise. They gather information, analyse issues and propose solutions to inform our work.</p>
-        <p data-l="fr">Des membres choisis pour leur expertise. Ils recueillent l'information, analysent les enjeux et proposent des solutions pour éclairer notre action.</p>
-      </li>
-      <li style="--i:3">
-        <h3 data-l="en">Executive Secretariat</h3><h3 data-l="fr">Secrétariat exécutif</h3>
-        <p data-l="en">Our coordination office. It manages daily operations, plans and runs programmes, mobilises resources and reports to the Board.</p>
-        <p data-l="fr">Notre bureau de coordination. Il gère les opérations quotidiennes, planifie et met en œuvre les programmes, mobilise les ressources et rend compte au Conseil.</p>
-      </li>
-      <li style="--i:4">
-        <h3 data-l="en">Provincial and District Committees</h3><h3 data-l="fr">Comités provinciaux et de district</h3>
-        <p data-l="en">A network of volunteers that links ADECOR to consumers, shares information and identifies complaints at community level.</p>
-        <p data-l="fr">Un réseau de volontaires qui relie l'ADECOR aux consommateurs, partage l'information et identifie les plaintes au niveau communautaire.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="tagband" aria-label="ADECOR">
-  <div class="wrap">
-    <strong>ADECOR</strong>
-    <p data-l="en">Promoting consumer rights as human rights, for fair markets in Rwanda</p>
-    <p data-l="fr">Promouvoir les droits des consommateurs comme droits humains, pour des marchés équitables au Rwanda</p>
   </div>
 </section>
 
@@ -999,28 +975,66 @@ footer ul.fc{gap:6px;line-height:1.5}
     <p class="also" data-l="fr"><strong>Aussi avec :</strong> le ministère de la Santé, la NIRDA, Consumers International, la Coopération suisse au développement, TradeMark East Africa, SNV et IFPRI, Sight and Light, l'AMIR, l'Anne Fransen Fund et la Netherlands True Price of Food Foundation.</p>
   </div>
 </section></div>
+<div class="apane" id="pane-governance" hidden><section id="governance">
+  <div class="wrap gov">
+    <div>
+      <h2 data-l="en">How we are governed</h2>
+      <h2 data-l="fr">Notre gouvernance</h2>
+      <p class="lede" data-l="en">Decisions flow from the General Assembly down to volunteer committees in every district, and consumer concerns flow back up.</p>
+      <p class="lede" data-l="fr">Les décisions partent de l'Assemblée générale jusqu'aux comités de volontaires dans chaque district, et les préoccupations des consommateurs remontent en sens inverse.</p>
+    </div>
+    <ol class="levels">
+      <li style="--i:0">
+        <h3 data-l="en">General Assembly</h3><h3 data-l="fr">Assemblée générale</h3>
+        <p data-l="en">The supreme governing organ. It sets the overall strategic direction and oversees the organisation.</p>
+        <p data-l="fr">L'organe suprême de gouvernance. Elle donne l'orientation stratégique générale et supervise l'organisation.</p>
+      </li>
+      <li style="--i:1">
+        <h3 data-l="en">Board of Directors</h3><h3 data-l="fr">Conseil d'administration</h3>
+        <p data-l="en">Responsible for overall governance and management oversight, including programmes, administration, finance and logistics.</p>
+        <p data-l="fr">Responsable de la gouvernance générale et du contrôle de la gestion : programmes, administration, finances et logistique.</p>
+      </li>
+      <li style="--i:2">
+        <h3 data-l="en">Thematic Commissions</h3><h3 data-l="fr">Commissions thématiques</h3>
+        <p data-l="en">Members chosen for their expertise. They gather information, analyse issues and propose solutions to inform our work.</p>
+        <p data-l="fr">Des membres choisis pour leur expertise. Ils recueillent l'information, analysent les enjeux et proposent des solutions pour éclairer notre action.</p>
+      </li>
+      <li style="--i:3">
+        <h3 data-l="en">Executive Secretariat</h3><h3 data-l="fr">Secrétariat exécutif</h3>
+        <p data-l="en">Our coordination office. It manages daily operations, plans and runs programmes, mobilises resources and reports to the Board.</p>
+        <p data-l="fr">Notre bureau de coordination. Il gère les opérations quotidiennes, planifie et met en œuvre les programmes, mobilise les ressources et rend compte au Conseil.</p>
+      </li>
+      <li style="--i:4">
+        <h3 data-l="en">Provincial and District Committees</h3><h3 data-l="fr">Comités provinciaux et de district</h3>
+        <p data-l="en">A network of volunteers that links ADECOR to consumers, shares information and identifies complaints at community level.</p>
+        <p data-l="fr">Un réseau de volontaires qui relie l'ADECOR aux consommateurs, partage l'information et identifie les plaintes au niveau communautaire.</p>
+      </li>
+    </ol>
+  </div>
+</section></div>
+
 <div class="apane" id="pane-ourwork" hidden><section id="pillars">
   <div class="wrap">
     <p class="eyebrow" data-l="en">Our work</p><p class="eyebrow" data-l="fr">Notre action</p>
     <h2 data-l="en">Six pillars of our work</h2>
     <h2 data-l="fr">Les six piliers de notre action</h2>
     <div class="pcards">
-      <article class="pc"><div class="ph"><span data-l="en">Photo: consumer rights advocacy</span><span data-l="fr">Photo : plaidoyer pour les droits des consommateurs</span></div><div class="body"><h3 data-l="en">Consumer rights advocacy</h3><h3 data-l="fr">Plaidoyer pour les droits des consommateurs</h3>
+      <article class="pc" id="pillar-1"><div class="ph"><span data-l="en">Photo: consumer rights advocacy</span><span data-l="fr">Photo : plaidoyer pour les droits des consommateurs</span></div><div class="body"><h3 data-l="en">Consumer rights advocacy</h3><h3 data-l="fr">Plaidoyer pour les droits des consommateurs</h3>
         <p data-l="en">We help shape the laws and standards that protect consumers. ADECOR contributed to Rwanda's Competition and Consumer Protection Law, which was later enacted.</p>
         <p data-l="fr">Nous contribuons aux lois et normes qui protègent les consommateurs. L'ADECOR a participé à la loi rwandaise sur la concurrence et la protection des consommateurs, adoptée par la suite.</p></div></article>
-      <article class="pc"><div class="ph"><span data-l="en">Photo: digital financial trust</span><span data-l="fr">Photo : confiance dans la finance numérique</span></div><div class="body"><h3 data-l="en">Digital financial trust</h3><h3 data-l="fr">Confiance dans la finance numérique</h3>
+      <article class="pc" id="pillar-2"><div class="ph"><span data-l="en">Photo: digital financial trust</span><span data-l="fr">Photo : confiance dans la finance numérique</span></div><div class="body"><h3 data-l="en">Digital financial trust</h3><h3 data-l="fr">Confiance dans la finance numérique</h3>
         <p data-l="en">We promote fair, transparent and responsible financial and digital services, with work alongside AMIR, the Anne Fransen Fund and the Fair Digital Financial Accelerator Project.</p>
         <p data-l="fr">Nous promouvons des services financiers et numériques équitables, transparents et responsables, avec l'AMIR, l'Anne Fransen Fund et le projet Fair Digital Financial Accelerator.</p></div></article>
-      <article class="pc"><img src="images/gf4c-communaute-affiche.jpg" width="1077" height="720" loading="lazy" alt="Community members beside the Good Food for Cities project poster" data-alt-en="Community members beside the Good Food for Cities project poster" data-alt-fr="Membres de la communauté devant l'affiche du projet Good Food for Cities" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;display:block;border-bottom:1px solid var(--rule)"><div class="body"><h3 data-l="en">Sustainable food systems</h3><h3 data-l="fr">Systèmes alimentaires durables</h3>
+      <article class="pc" id="pillar-3"><img src="images/gf4c-communaute-affiche.jpg" width="1077" height="720" loading="lazy" alt="Community members beside the Good Food for Cities project poster" data-alt-en="Community members beside the Good Food for Cities project poster" data-alt-fr="Membres de la communauté devant l'affiche du projet Good Food for Cities" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;display:block;border-bottom:1px solid var(--rule)"><div class="body"><h3 data-l="en">Sustainable food systems</h3><h3 data-l="fr">Systèmes alimentaires durables</h3>
         <p data-l="en">We champion safe, nutritious and affordable food. ADECOR contributed to Rwanda's Food Safety and Food Control Policy and runs the Good Food for Cities and KUNGAHARA projects.</p>
         <p data-l="fr">Nous défendons une alimentation sûre, nutritive et abordable. L'ADECOR a contribué à la politique rwandaise de sécurité sanitaire et de contrôle des aliments et mène les projets Good Food for Cities et KUNGAHARA.</p></div></article>
-      <article class="pc"><div class="ph"><span data-l="en">Photo: climate resilience action</span><span data-l="fr">Photo : action pour la résilience climatique</span></div><div class="body"><h3 data-l="en">Climate resilience action</h3><h3 data-l="fr">Action pour la résilience climatique</h3>
+      <article class="pc" id="pillar-4"><div class="ph"><span data-l="en">Photo: climate resilience action</span><span data-l="fr">Photo : action pour la résilience climatique</span></div><div class="body"><h3 data-l="en">Climate resilience action</h3><h3 data-l="fr">Action pour la résilience climatique</h3>
         <p data-l="en">We encourage green consumer behaviour and community-led action, from the Green Action campaigns to Sharing Green Communities in Musanze, which promotes repair, reuse and resource sharing.</p>
         <p data-l="fr">Nous encourageons des comportements de consommation écologiques et l'action communautaire, des campagnes Green Action à Sharing Green Communities à Musanze, qui promeut la réparation, le réemploi et le partage des ressources.</p></div></article>
-      <article class="pc"><div class="ph"><span data-l="en">Photo: true cost accounting</span><span data-l="fr">Photo : comptabilité du coût réel</span></div><div class="body"><h3 data-l="en">True cost accounting</h3><h3 data-l="fr">Comptabilité du coût réel</h3>
+      <article class="pc" id="pillar-5"><div class="ph"><span data-l="en">Photo: true cost accounting</span><span data-l="fr">Photo : comptabilité du coût réel</span></div><div class="body"><h3 data-l="en">True cost accounting</h3><h3 data-l="fr">Comptabilité du coût réel</h3>
         <p data-l="en">We bring the hidden human, environmental and social costs of food production into view, through the True Price of Food work in Rwanda with the Netherlands True Price of Food Foundation (2024–2025).</p>
         <p data-l="fr">Nous rendons visibles les coûts humains, environnementaux et sociaux cachés de la production alimentaire, avec le travail sur le vrai prix de l'alimentation au Rwanda mené avec la Netherlands True Price of Food Foundation (2024–2025).</p></div></article>
-      <article class="pc"><div class="ph"><span data-l="en">Photo: ZAMDRA</span><span data-l="fr">Photo : ZAMDRA</span></div><div class="body"><h3>ZAMDRA</h3>
+      <article class="pc" id="pillar-6"><div class="ph"><span data-l="en">Photo: ZAMDRA</span><span data-l="fr">Photo : ZAMDRA</span></div><div class="body"><h3>ZAMDRA</h3>
         <p data-l="en">Agri-tech growth that connects farmers to markets through digital finance tools.</p>
         <p data-l="fr">Croissance agro-technologique qui relie les agriculteurs aux marchés grâce à des outils de finance numérique.</p></div></article>
     </div>
@@ -1291,7 +1305,7 @@ footer ul.fc{gap:6px;line-height:1.5}
   function route(first){
     var h=location.hash.replace(/^#/,"");
     if(h==="contact"||h==="newsletter"){if(!document.body.getAttribute("data-view")){document.body.setAttribute("data-view","home");}return;}
-    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork",donate:"pane-donate",career:"pane-career",partnership:"pane-partnership",sponsorship:"pane-sponsorship"};
+    var PG={articles:"pane-list",partners:"pane-partners","our-work":"pane-ourwork",pillars:"pane-ourwork",results:"pane-ourwork",governance:"pane-governance","pillar-1":"pane-ourwork","pillar-2":"pane-ourwork","pillar-3":"pane-ourwork","pillar-4":"pane-ourwork","pillar-5":"pane-ourwork","pillar-6":"pane-ourwork",donate:"pane-donate",career:"pane-career",partnership:"pane-partnership",sponsorship:"pane-sponsorship"};
     if(PG[h]||h.indexOf("article-")===0){
       var target=document.getElementById(PG[h]||"pane-"+h.slice(8))||document.getElementById("pane-list");
       artView.appendChild(strip);
@@ -1299,10 +1313,10 @@ footer ul.fc{gap:6px;line-height:1.5}
       homeView.hidden=true;artView.hidden=false;
       document.body.setAttribute("data-view","articles");
       links.forEach(function(a){a.removeAttribute("aria-current");});
-      var cur=h==="our-work"?"#pillars":(h==="partners"||h==="pillars"||h==="results"||h==="career"||h==="partnership"||h==="sponsorship")?"#"+h:h==="donate"?"#donate-none":"#articles";
+      var cur=(h==="our-work"||/^pillar-\d$/.test(h))?"#pillars":(h==="governance"||h==="partners"||h==="pillars"||h==="results"||h==="career"||h==="partnership"||h==="sponsorship")?"#"+h:h==="donate"?"#donate-none":"#articles";
       var al=nav.querySelector("a[href='"+cur+"']");if(al){al.setAttribute("aria-current","true");}
       drops.forEach(function(li){li.classList.toggle("active",!!li.querySelector("a[aria-current]"));});
-      var sec=(h==="pillars"||h==="results")?document.getElementById(h):null;
+      var sec=(h==="pillars"||h==="results"||/^pillar-\d$/.test(h))?document.getElementById(h):null;
       if(sec){sec.scrollIntoView({block:"start",behavior:"instant"});}else{window.scrollTo({top:0,behavior:"instant"});}
     }else{
       var was=homeView.hidden;
@@ -1353,7 +1367,7 @@ footer ul.fc{gap:6px;line-height:1.5}
     a:S('We work with ministries, regulators and development partners, including MINICOM, MINAGRI, RURA, RICA, RSB, the EU, Rikolto and GIZ. <a href="#partners">See all partners</a>.',
         'Nous travaillons avec des ministères, des régulateurs et des partenaires de développement, dont le MINICOM, le MINAGRI, la RURA, le RICA, le RSB, l\'UE, Rikolto et la GIZ. <a href="#partners">Voir tous les partenaires</a>.')},
    {k:"gov",w:["governance","gouvernance","board","conseil","structure","leader","director","directeur","secretary","secretaire","president","staff"],
-    a:S('Our governance structure is on the home page: <a href="#governance">Governance</a>. The Executive Secretary is Damien Ndizeye.','Notre structure de gouvernance est sur l\'accueil : <a href="#governance">Gouvernance</a>. Le secrétaire exécutif est Damien Ndizeye.')},
+    a:S('Our governance structure is on its own page: <a href="#governance">Governance</a>. The Executive Secretary is Damien Ndizeye.','Notre structure de gouvernance est sur sa propre page : <a href="#governance">Gouvernance</a>. Le secrétaire exécutif est Damien Ndizeye.')},
    {k:"work",w:["pillar","pilier","what do you do","que faites","faites vous","activit","advocacy","plaidoyer","zamdra","climate","climat","digital","numerique","true cost","true price","vrai prix","our work","notre action","service"],
     chip:S("What you do","Ce que vous faites"),
     a:S('Our work has six pillars: consumer rights advocacy, digital financial trust, sustainable food systems, climate resilience action, true cost accounting and ZAMDRA. <a href="#our-work">Discover our work</a>.',
